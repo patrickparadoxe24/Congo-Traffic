@@ -1,7 +1,7 @@
 name: Verify public app directory
 on:
   push:
-    branches: [main]
+    branches: [main, netlify-hosted]
   pull_request:
 permissions:
   contents: read

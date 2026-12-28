@@ -26,3 +26,5 @@ test('R085 consolidated automation release supported',async()=>assert.equal((awa
 test('missing real login is not verified',async()=>assert.equal((await checkOrigin(async(url,opts)=>url.includes('entry=agent')?new Response('<html>Wrong site</html>'):fake()(url,opts))).reason,'login_unavailable'));
 
 test('hosted pilot ID must match',async()=>{assert.equal((await checkOrigin(fake(),'b'.repeat(32))).reason,'identity_unverified');assert.equal((await checkOrigin(fake(),'a'.repeat(32))).ready,true)});
+
+test('R087 access release is required by Netlify',async()=>{const request=new Request(base+'/api/status');assert.equal((await statusResponse(request,fake({integration_revision:85}),probe.pilot_id,'R087')).status,503);const r=await statusResponse(request,fake({integration_revision:85,access_revision:87}),probe.pilot_id,'R087');assert.equal(r.status,200);assert.equal((await r.json()).release,'R087')});
