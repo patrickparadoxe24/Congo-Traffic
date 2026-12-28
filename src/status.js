@@ -25,10 +25,11 @@ export async function checkOrigin(fetcher=fetch,expectedPilotId=null){
   const [login,options]=await Promise.all([read(fetcher,'/r043/?entry=agent',96000,true),json(fetcher,'/api/login/options')]);
   if(!login.includes('id="loginForm"')||!login.includes('id="username"')||!login.includes('id="password"')||typeof options?.trusted!=='boolean')return failed('login_unavailable');
  }catch{return failed('login_unavailable')}
- return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.integration_revision===85?'R085':release.integration_revision===84?'R084':release.integration_revision===83?'R083':release.integration_revision===82?'R082':release.integration_revision===81?'R081':'R080'};
+ return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.access_revision===87?'R087':release.integration_revision===85?'R085':release.integration_revision===84?'R084':release.integration_revision===83?'R083':release.integration_revision===82?'R082':release.integration_revision===81?'R081':'R080'};
 }
-export async function statusResponse(request,fetcher=fetch,expectedPilotId=null){
+export async function statusResponse(request,fetcher=fetch,expectedPilotId=null,requiredRelease=null){
  if(request.method!=='GET')return new Response('Method not allowed',{status:405,headers:{Allow:'GET','Cache-Control':'no-store'}});
- const result=await checkOrigin(fetcher,expectedPilotId);
+ let result=await checkOrigin(fetcher,expectedPilotId);
+ if(result.ready&&requiredRelease&&result.release!==requiredRelease)result={ready:false,mode:'isolated_public_pilot',reason:'release_mismatch'};
  return Response.json(result,{status:result.ready?200:503,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
 }

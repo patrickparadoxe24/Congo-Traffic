@@ -19,7 +19,7 @@ function setup(available){
  let ready=available,clipboard='',shared='';
  const context=vm.createContext({document:{getElementById:k=>ids[k],createElement:t=>new Element(t),documentElement:{}},
  navigator:{clipboard:{writeText:async x=>{clipboard=x}},share:async x=>{shared=x.url}},
- window:{},AbortSignal,fetch:async()=>Response.json({ready,base,mode:'isolated_public_pilot'},{status:ready?200:503}),setInterval:()=>0});
+ window:{},AbortSignal,fetch:async()=>Response.json({ready,base,mode:'isolated_public_pilot',release:'R087'},{status:ready?200:503}),setInterval:()=>0});
  vm.runInContext(script,context);
  return {ids,clipboard:()=>clipboard,shared:()=>shared,setAvailable:v=>{ready=v},context};
 }
@@ -42,3 +42,5 @@ test('unavailable origin locks links and refresh can recover',async()=>{
 });
 
 test('welcome account chooser opens real login and signup only when verified',async()=>{const t=setup(true);await tick();assert.equal(t.ids.signin.href,base+'/r043/?entry=agent');t.ids.workspace.value='police';t.ids.workspace.onchange();assert.equal(t.ids.signin.href,base+'/r043/?entry=police');t.ids.workspace.value='customer';t.ids.workspace.onchange();assert.equal(t.ids.signin.href,base+'/r043/citizen.html');assert.equal(t.ids['staff-signup'].href,base+'/r043/signup.html');t.setAvailable(false);t.ids.retry.onclick();await tick();assert.equal(t.ids.signin.href,undefined);assert.equal(t.ids.signin.attributes['aria-disabled'],'true');assert.equal(t.ids['staff-signup'].href,undefined)});
+
+test('branded native login and public sharing remain safe',async()=>{const t=setup(false);await tick();assert(html.includes('data:image/webp;base64,'));assert(html.includes('action="https://traffic.paradoxgraphicdesign.store/r043/welcome-signin"'));assert(t.ids['login-submit'].disabled);await t.ids['copy-site'].onclick();assert.equal(t.clipboard(),'https://congo-traffic.netlify.app/');t.setAvailable(true);t.ids.retry.onclick();await tick();assert.equal(t.ids['login-submit'].disabled,false);assert.equal(t.ids['customer-signup'].href,base+'/r043/citizen.html?view=signup');});

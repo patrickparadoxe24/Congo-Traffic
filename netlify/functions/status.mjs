@@ -6,6 +6,6 @@ export default async function status(request) {
   if(!/^[a-f0-9]{32}$/.test(pilotId||'')) return Response.json(
     {ready:false,mode:'isolated_public_pilot',reason:'identity_unverified'},
     {status:503,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-  return statusResponse(request,fetch,pilotId);
+  return statusResponse(request,fetch,pilotId,'R087');
 }
 export const config = { path: '/api/status' };
