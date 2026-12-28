@@ -2,7 +2,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'sha256-CCFh775s+R1LkdPTmqYYDDlVkw5flNAqkOgFa5qJoBE='; script-src 'self' 'sha256-avO7oRNmuVtWAi2uWIX15nZl1sjsP7YejzPod04IRxY='; connect-src 'self'; img-src 'self' data:; base-uri 'self'; form-action https://traffic.paradoxgraphicdesign.store; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'sha256-jZ8ONeQ4cxW1n936HDyrK1dc3owFkP/9lQoUiZ0Bomw='; script-src 'self' 'sha256-3o700tzlC8R3vgZNPhIehTQ8ATpqmQ9gyw7KBh8G7Nc='; connect-src 'self'; img-src 'self' data:; base-uri 'self'; form-action https://traffic.paradoxgraphicdesign.store; frame-ancestors 'none'
 /index.html
   Cache-Control: no-cache
 /
