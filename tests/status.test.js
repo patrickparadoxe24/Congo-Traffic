@@ -18,3 +18,4 @@ test('R082 and directory acceptance',async()=>assert.equal((await checkOrigin(fa
 test('directory unavailable blocks sharing',async()=>assert.deepEqual(await checkOrigin(async(url,opts)=>url.endsWith('/install.html')?new Response('',{status:404}):fake()(url,opts)),{ready:false,mode:'isolated_public_pilot',reason:'directory_unavailable'}));
 test('wrong manifest start URL blocks sharing',async()=>assert.equal((await checkOrigin(fake({start_url:'/wrong'}))).reason,'directory_unavailable'));
 test('wrong release is not accepted',async()=>assert.equal((await checkOrigin(fake({integration_revision:999}))).reason,'release_mismatch'));
+test('R083 registry release supported',async()=>assert.equal((await checkOrigin(fake({integration_revision:83}))).release,'R083'));
