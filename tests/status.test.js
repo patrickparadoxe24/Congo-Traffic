@@ -5,7 +5,7 @@ const base='https://traffic.paradoxgraphicdesign.store';
 const probe={host:'traffic.paradoxgraphicdesign.store',extension:'R067',pilot_id:'a'.repeat(32),backend_ready:true,isolated_pilot:true,production_enabled:false};
 const status={base,ready:true,scope:'isolated_public_pilot',production_enabled:false};
 const release={customer_revision:80,integration_revision:81,official_issuance_enabled:false};
-const fake=(overrides={})=>async(url,opts)=>{assert.equal(new URL(url).origin,base);assert.equal(opts.redirect,'error');const v=url.includes('probe')?probe:url.includes('status')?status:release;return Response.json({...v,...overrides})};
+const fake=(overrides={})=>async(url,opts)=>{assert.equal(new URL(url).origin,base);assert.equal(opts.redirect,'error');if(url.endsWith('/install.html'))return new Response('Congo Traffic /r043/manifests/directory.webmanifest');const v=url.includes('probe')?probe:url.includes('status')?status:url.includes('webmanifest')?{start_url:'/r043/install.html',scope:'/r043/',display:'standalone'}:release;return Response.json({...v,...overrides})};
 test('verified isolated pilot',async()=>assert.equal((await checkOrigin(fake())).release,'R081'));
 test('upstream failure',async()=>assert.equal((await checkOrigin(async()=>new Response('',{status:502}))).ready,false));
 test('wrong identity host',async()=>assert.equal((await checkOrigin(fake({host:'other.example.org'}))).ready,false));
@@ -13,3 +13,8 @@ test('no official mode',async()=>assert.equal((await checkOrigin(fake({productio
 test('not verified',async()=>assert.equal((await checkOrigin(fake({ready:false}))).ready,false));
 test('no secret marker returned',async()=>{const r=await statusResponse(new Request(base+'/api/status'),fake());assert.equal(r.status,200);assert.equal((await r.json()).pilot_id,undefined);assert.equal(r.headers.get('cache-control'),'no-store')});
 test('no POST',async()=>assert.equal((await statusResponse(new Request(base+'/api/status',{method:'POST'}),fake())).status,405));
+
+test('R082 and directory acceptance',async()=>assert.equal((await checkOrigin(fake({integration_revision:82}))).release,'R082'));
+test('directory unavailable blocks sharing',async()=>assert.deepEqual(await checkOrigin(async(url,opts)=>url.endsWith('/install.html')?new Response('',{status:404}):fake()(url,opts)),{ready:false,mode:'isolated_public_pilot',reason:'directory_unavailable'}));
+test('wrong manifest start URL blocks sharing',async()=>assert.equal((await checkOrigin(fake({start_url:'/wrong'}))).reason,'directory_unavailable'));
+test('wrong release is not accepted',async()=>assert.equal((await checkOrigin(fake({integration_revision:999}))).reason,'release_mismatch'));

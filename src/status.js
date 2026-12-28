@@ -1,16 +1,27 @@
 const BASE='https://traffic.paradoxgraphicdesign.store';
 const HOST='traffic.paradoxgraphicdesign.store';
-async function json(fetcher,path){
- const result=await fetcher(BASE+path,{method:'GET',redirect:'error',headers:{'Accept':'application/json','Cache-Control':'no-store'},signal:AbortSignal.timeout(5000),cf:{cacheTtl:0}});
- if(!result.ok)throw new Error('origin unavailable');
- const raw=await result.text();if(raw.length>15000)throw new Error('unexpected response');return JSON.parse(raw);
+async function read(fetcher,path,limit=15000){
+ const response=await fetcher(BASE+path,{method:'GET',redirect:'error',headers:{'Cache-Control':'no-store'},signal:AbortSignal.timeout(5000),cf:{cacheTtl:0}});
+ if(!response.ok)throw new Error('upstream_unavailable');
+ // Stream bounded responses even if the remote endpoint has no Content-Length.
+ const reader=response.body?.getReader();if(!reader)throw new Error('invalid_response');
+ const decoder=new TextDecoder();let bytes=0,raw='';
+ try{for(;;){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>limit)throw new Error('invalid_response');raw+=decoder.decode(value,{stream:true})}raw+=decoder.decode()}finally{await reader.cancel().catch(()=>{})}
+ return raw;
 }
+async function json(fetcher,path){return JSON.parse(await read(fetcher,path))}
 export async function checkOrigin(fetcher=fetch){
+ const failed=reason=>({ready:false,mode:'isolated_public_pilot',reason});
+ let probe,status,release;
+ try{[probe,status,release]=await Promise.all([json(fetcher,'/r043/distribution-probe.json'),json(fetcher,'/r043/distribution-status.json'),json(fetcher,'/r043/release.json')])}catch{return failed('origin_unavailable')}
+ if(probe?.host!==HOST||probe.extension!=='R067'||!(/^[a-f0-9]{32}$/.test(probe.pilot_id||''))||probe.backend_ready!==true||probe.isolated_pilot!==true||probe.production_enabled!==false)return failed('identity_unverified');
+ if(status?.base!==BASE||status.ready!==true||status.scope!=='isolated_public_pilot'||status.production_enabled!==false)return failed('https_unverified');
+ if(release?.customer_revision!==80||release.official_issuance_enabled!==false||![undefined,81,82].includes(release.integration_revision))return failed('release_mismatch');
  try{
-  const [probe,status,release]=await Promise.all([json(fetcher,'/r043/distribution-probe.json'),json(fetcher,'/r043/distribution-status.json'),json(fetcher,'/r043/release.json')]);
-  if(probe.host!==HOST||probe.extension!=='R067'||!(/^[a-f0-9]{32}$/.test(probe.pilot_id||''))||probe.backend_ready!==true||probe.isolated_pilot!==true||probe.production_enabled!==false||status.base!==BASE||status.ready!==true||status.scope!=='isolated_public_pilot'||status.production_enabled!==false||release.customer_revision!==80||release.official_issuance_enabled!==false)throw new Error('origin not verified');
-  return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.integration_revision===81?'R081':'R080'};
- }catch{return {ready:false,mode:'isolated_public_pilot'}}
+  const [html,manifest]=await Promise.all([read(fetcher,'/r043/install.html',128000),json(fetcher,'/r043/manifests/directory.webmanifest')]);
+  if(!html.includes('Congo Traffic')||!html.includes('/r043/manifests/directory.webmanifest')||manifest?.start_url!=='/r043/install.html'||manifest.scope!=='/r043/'||manifest.display!=='standalone')return failed('directory_unavailable');
+ }catch{return failed('directory_unavailable')}
+ return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.integration_revision===82?'R082':release.integration_revision===81?'R081':'R080'};
 }
 export async function statusResponse(request,fetcher=fetch){
  if(request.method!=='GET')return new Response('Method not allowed',{status:405,headers:{Allow:'GET','Cache-Control':'no-store'}});
