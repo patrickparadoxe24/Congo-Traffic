@@ -18,7 +18,7 @@ function setup(available){
  let ready=available,clipboard='',shared='';
  const context=vm.createContext({document:{getElementById:k=>ids[k],createElement:t=>new Element(t),documentElement:{}},
  navigator:{clipboard:{writeText:async x=>{clipboard=x}},share:async x=>{shared=x.url}},
- window:{},fetch:async()=>Response.json({ready,base,mode:'isolated_public_pilot'},{status:ready?200:503}),setInterval:()=>0});
+ window:{},AbortSignal,fetch:async()=>Response.json({ready,base,mode:'isolated_public_pilot'},{status:ready?200:503}),setInterval:()=>0});
  vm.runInContext(script,context);
  return {ids,clipboard:()=>clipboard,shared:()=>shared,setAvailable:v=>{ready=v},context};
 }

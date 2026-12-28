@@ -14,7 +14,7 @@ const apps=[
 const $=id=>document.getElementById(id);let fr=false,ready=false,checking=false,reason='';
 const tr=(en,f)=>fr?f:en;
 function failureText(){
- const messages={origin_unavailable:['Pilot server unreachable · check connection or retry','Serveur pilote inaccessible · vérifiez la connexion'],identity_unverified:['Pilot identity not verified','Identité du pilote non vérifiée'],https_unverified:['HTTPS sharing is not verified yet','Partage HTTPS non vérifié'],release_mismatch:['Pilot release is incompatible','Version du pilote incompatible'],directory_unavailable:['Installation directory unavailable','Annuaire d’installation indisponible']};
+ const messages={status_unavailable:['Connection check unavailable · contact the administrator','Vérification de connexion indisponible · contactez l’administrateur'],origin_unavailable:['Pilot server unreachable · check connection or retry','Serveur pilote inaccessible · vérifiez la connexion'],identity_unverified:['Pilot identity not verified','Identité du pilote non vérifiée'],https_unverified:['HTTPS sharing is not verified yet','Partage HTTPS non vérifié'],release_mismatch:['Pilot release is incompatible','Version du pilote incompatible'],directory_unavailable:['Installation directory unavailable','Annuaire d’installation indisponible']};
  return Object.hasOwn(messages,reason)?tr(...messages[reason]):tr('Service not verified · please retry','Service non vérifié · réessayez');
 }
 function render(){
@@ -38,7 +38,7 @@ function render(){
 }
 async function check(){
  if(checking)return;checking=true;ready=false;reason='';render();
- try{const response=await fetch('/api/status',{cache:'no-store',credentials:'omit'});const x=await response.json();ready=response.ok&&x.ready===true&&x.base===BASE&&x.mode==='isolated_public_pilot';reason=typeof x.reason==='string'?x.reason:''}catch{reason='origin_unavailable'}
+ try{const response=await fetch('/api/status',{cache:'no-store',credentials:'omit',signal:typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});if(!response.headers.get('content-type')?.includes('application/json')){reason='status_unavailable'}else{const x=await response.json();ready=response.ok&&x.ready===true&&x.base===BASE&&x.mode==='isolated_public_pilot';reason=typeof x.reason==='string'?x.reason:''}}catch{reason='origin_unavailable'}
  checking=false;render();
 }
 $('language').onclick=()=>{fr=!fr;render()};$('search').oninput=render;$('retry').onclick=check;check();setInterval(check,60000);
