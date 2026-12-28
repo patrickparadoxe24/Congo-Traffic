@@ -30,3 +30,10 @@ test('hosted pilot ID must match',async()=>{assert.equal((await checkOrigin(fake
 test('R087 access release is required by Netlify',async()=>{const request=new Request(base+'/api/status');assert.equal((await statusResponse(request,fake({integration_revision:85}),probe.pilot_id,'R087')).status,503);const r=await statusResponse(request,fake({integration_revision:85,access_revision:87}),probe.pilot_id,'R087');assert.equal(r.status,200);assert.equal((await r.json()).release,'R087')});
 
 test('R088 gate checks customer only, not internal directory',async()=>{const urls=[];const f=async(url,opts)=>{urls.push(url);if(url.endsWith('/citizen.html'))return new Response('<form id="citizen-signin"></form><form id="citizen-create"></form>');if(url.endsWith('/customer.webmanifest'))return Response.json({start_url:'/r043/citizen.html',scope:'/r043/',display:'standalone'});return fake({integration_revision:85,access_revision:88})(url,opts)};const r=await statusResponse(new Request(base+'/api/status'),f,probe.pilot_id,'R088');assert.equal(r.status,200);assert.equal((await r.json()).release,'R088');assert(!urls.some(url=>url.includes('entry=agent')||url.includes('install.html')))});
+
+test('R089 verifies actual service-aware customer portal before enabling sign in',async()=>{
+ const f=async(url,opts)=>{if(url.endsWith('/citizen.html'))return new Response('<form id="citizen-signin"></form><form id="citizen-create"></form><select id="transport-service"></select>');if(url.endsWith('/customer.webmanifest'))return Response.json({start_url:'/r043/citizen.html',scope:'/r043/',display:'standalone'});return fake({integration_revision:85,access_revision:89})(url,opts)};
+ assert.equal((await checkOrigin(f,probe.pilot_id)).release,'R089');
+ const old=async(url,opts)=>url.endsWith('/citizen.html')?new Response('<form id="citizen-signin"></form><form id="citizen-create"></form>'):f(url,opts);
+ assert.equal((await checkOrigin(old,probe.pilot_id)).reason,'login_unavailable');
+});

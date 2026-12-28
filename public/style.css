@@ -7,3 +7,11 @@ html{scroll-behavior:smooth}.header-nav{display:flex;align-items:center;gap:18px
 .brand-logo{width:56px;height:56px;object-fit:contain;background:white;border-radius:10px;padding:4px}.welcome-intro{position:relative;isolation:isolate}.welcome-intro:before{content:"";display:block;width:55px;height:4px;border-radius:5px;background:#e8c467;margin-bottom:24px}.access form{display:grid;gap:8px}.access form label{margin-top:5px}.access input:not([type=hidden]){width:100%;border:1px solid #c2d3df;border-radius:7px;padding:11px 12px;font:inherit;color:#153149;background:white}.access input:disabled{background:#f2f5f8}.access button.primary{color:white;background:#19568a;border-color:#19568a;margin-top:5px}.alternative{font-size:13px;font-weight:650;color:#19568a;text-align:center}.share-site{display:flex;flex-wrap:wrap;gap:8px}.share-site button{flex:1;font-size:13px}.access-note{line-height:1.5}.access-note:not(:empty){color:#637587}.welcome-intro .eyebrow{display:none}.access select:focus-visible{outline:3px solid #dfa52b;outline-offset:2px}
 
 .grid{grid-template-columns:minmax(0,1fr)}.grid .app{flex-direction:row;align-items:center;padding:22px 24px}.summary strong#global-access{font-size:27px}.account-links a{flex:1}@media(max-width:560px){.grid .app{flex-direction:column;align-items:stretch;padding:18px}}
+
+.sectors button{border:1px solid #ffffff50;background:#ffffff0c;color:#e4f0f9;padding:11px 13px;min-width:64px;border-radius:8px;transition:background .18s,border-color .18s}
+.sectors button[aria-pressed="true"]{background:#f0c66b;color:#102b45;border-color:#f0c66b;box-shadow:0 2px 8px #0002}
+.sectors button:hover:not([aria-pressed="true"]){background:#ffffff25}.access select{font-weight:650;border-color:#7397b2}
+.install-main{background:#edf5fb;color:#19568a;border-color:#b4d3e8;width:100%;min-height:44px}
+.instructions article{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.instructions article p{flex:1;margin:0}.instructions article button{margin-top:4px;color:#19568a;border-color:#afc9dc}
+.install-status:not(:empty){background:#edf5fb;padding:13px;border-radius:8px;color:#153149;border:1px solid #c5d9e7}
+@media(max-width:420px){.sectors button{flex:1;min-width:58px;padding:10px 8px}.instructions article button{width:100%}}

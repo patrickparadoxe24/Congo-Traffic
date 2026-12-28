@@ -2,8 +2,13 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'sha256-jZ8ONeQ4cxW1n936HDyrK1dc3owFkP/9lQoUiZ0Bomw='; script-src 'self' 'sha256-3o700tzlC8R3vgZNPhIehTQ8ATpqmQ9gyw7KBh8G7Nc='; connect-src 'self'; img-src 'self' data:; base-uri 'self'; form-action https://traffic.paradoxgraphicdesign.store; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'sha256-Mfa8e8Rs8XQiDkMQusRaiTPTNNZz/0ZjtGErYmfGMl0='; script-src 'self' 'sha256-0AH+L7hN6Bd0398KZLZq6jeqF0BUczsB5jaLwurjMZM='; connect-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data:; base-uri 'self'; form-action https://traffic.paradoxgraphicdesign.store; frame-ancestors 'none'
 /index.html
   Cache-Control: no-cache
 /
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/manifest.webmanifest
   Cache-Control: no-cache

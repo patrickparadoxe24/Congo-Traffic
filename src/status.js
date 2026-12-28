@@ -17,11 +17,14 @@ export async function checkOrigin(fetcher=fetch,expectedPilotId=null){
  if((expectedPilotId!==null&&probe?.pilot_id!==expectedPilotId)||probe?.host!==HOST||probe.extension!=='R067'||!(/^[a-f0-9]{32}$/.test(probe.pilot_id||''))||probe.backend_ready!==true||probe.isolated_pilot!==true||probe.production_enabled!==false)return failed('identity_unverified');
  if(status?.base!==BASE||status.ready!==true||status.scope!=='isolated_public_pilot'||status.production_enabled!==false)return failed('https_unverified');
  if(release?.customer_revision!==80||release.official_issuance_enabled!==false||![undefined,81,82,83,84,85].includes(release.integration_revision))return failed('release_mismatch');
- if(release.access_revision===88){
+ if([88,89].includes(release.access_revision)){
   try{const [customer,manifest]=await Promise.all([read(fetcher,'/r043/citizen.html',128000),json(fetcher,'/r043/manifests/customer.webmanifest')]);
    if(!customer.includes('id="citizen-signin"')||!customer.includes('id="citizen-create"')||manifest?.start_url!=='/r043/citizen.html'||manifest.scope!=='/r043/'||manifest.display!=='standalone')return failed('login_unavailable');
   }catch{return failed('login_unavailable')}
-  return {ready:true,base:BASE,mode:'isolated_public_pilot',release:'R088'};
+  if(release.access_revision===89){
+   try{const customer=await read(fetcher,'/r043/citizen.html',128000);if(!customer.includes('id="transport-service"'))return failed('login_unavailable')}catch{return failed('login_unavailable')}
+  }
+  return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.access_revision===89?'R089':'R088'};
  }
  try{
   const [html,manifest]=await Promise.all([read(fetcher,'/r043/install.html',128000),json(fetcher,'/r043/manifests/directory.webmanifest')]);
