@@ -2,7 +2,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'sha256-Zt6u2XAAe2YH9pEtoxIKjViOjUww/w9NZSOTogqT6ag='; script-src 'self' 'sha256-/tha8EW8D3rpjRUAcaM4yl7zNNzBncvd1Zcz44iT0xI='; connect-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'sha256-r/WEgcBtLeEAKyaYGjUpERkxi1crkpOajimcRuQqIeg='; script-src 'self' 'sha256-Y2Hob3QQv8lG2E1IvU/UZdMztJvmXQrkgMbgb7Ljys0='; connect-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
 /index.html
   Cache-Control: no-cache
 /

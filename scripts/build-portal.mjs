@@ -11,6 +11,7 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>',
 const cards=apps.map(([,en])=>'<article class="app"><h3>'+escape(en)+'</h3><div class="buttons"><a class="action primary" aria-disabled="true" tabindex="-1">Open / install</a><button disabled>Copy link</button><button disabled>Share</button></div></article>').join('\n');
 const html=read('scripts/index.template.html').replace('<!-- SECURITY_POLICY -->','<meta http-equiv="Content-Security-Policy" content="'+policy+'">').replace('<!-- INLINE_STYLE -->',()=>'<style>'+css+'</style>').replace('<!-- STATIC_CARDS -->',()=>cards).replace('<!-- INLINE_SCRIPT -->',()=>'<script>'+js+'</script>');
 const headers="/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Frame-Options: DENY\n  Content-Security-Policy: "+policy+"; frame-ancestors 'none'\n/index.html\n  Cache-Control: no-cache\n/\n  Cache-Control: no-cache\n";
+const pagesWorker=read('src/status.js')+'\n'+read('src/worker.js').replace(/^import[^\n]*\n/,'');
 if(process.argv.includes('--check')){
- if(read('public/index.html')!==html||read('public/_headers')!==headers)throw new Error('Portal generated files out of date. Run npm run build.');
-}else{write('public/index.html',html);write('public/_headers',headers)}
+ if(read('public/index.html')!==html||read('public/_headers')!==headers||read('public/_worker.js')!==pagesWorker)throw new Error('Portal generated files out of date. Run npm run build.');
+}else{write('public/index.html',html);write('public/_headers',headers);write('public/_worker.js',pagesWorker)}

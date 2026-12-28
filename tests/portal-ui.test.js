@@ -9,6 +9,7 @@ class Element{
  append(...items){this.children.push(...items)}
  replaceChildren(...items){this.children=[...items]}
  setAttribute(k,v){this.attributes[k]=v}
+ removeAttribute(k){delete this.attributes[k];if(k==='href')delete this.href}
 }
 const script=fs.readFileSync(new URL('../public/app.js',import.meta.url),'utf8');
 const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
@@ -29,7 +30,7 @@ test('25 verified app links, copy, share and French search',async()=>{
  const buttons=t.ids.grid.children[0].children[1].children;
  await buttons[1].onclick();assert.equal(t.clipboard(),base+'/r043/install.html');
  await buttons[2].onclick();assert.equal(t.shared(),base+'/r043/install.html');
- t.ids.language.onclick();assert.equal(t.ids.title.textContent,'Vos services de transport, connectés.');
+ t.ids.language.onclick();assert.equal(t.ids.title.textContent,'Bienvenue sur Congo Traffic');
  t.ids.search.value='immatriculation';t.ids.search.oninput();assert.equal(t.ids.grid.children.length,1);
  assert.equal(t.ids.grid.children[0].children[1].children[0].href,base+'/r043/?app=road&panel=vehicles');
 });
@@ -39,3 +40,5 @@ test('unavailable origin locks links and refresh can recover',async()=>{
  assert.equal(t.ids.grid.children[0].children[1].children[1].disabled,true);
  t.setAvailable(true);t.ids.retry.onclick();await tick();assert.equal(t.ids.grid.children[0].children[1].children[0].href,base+'/r043/install.html');
 });
+
+test('welcome account chooser opens real login and signup only when verified',async()=>{const t=setup(true);await tick();assert.equal(t.ids.signin.href,base+'/r043/?entry=agent');t.ids.workspace.value='police';t.ids.workspace.onchange();assert.equal(t.ids.signin.href,base+'/r043/?entry=police');t.ids.workspace.value='customer';t.ids.workspace.onchange();assert.equal(t.ids.signin.href,base+'/r043/citizen.html');assert.equal(t.ids['staff-signup'].href,base+'/r043/signup.html');t.setAvailable(false);t.ids.retry.onclick();await tick();assert.equal(t.ids.signin.href,undefined);assert.equal(t.ids.signin.attributes['aria-disabled'],'true');assert.equal(t.ids['staff-signup'].href,undefined)});
