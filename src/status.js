@@ -16,12 +16,12 @@ export async function checkOrigin(fetcher=fetch){
  try{[probe,status,release]=await Promise.all([json(fetcher,'/r043/distribution-probe.json'),json(fetcher,'/r043/distribution-status.json'),json(fetcher,'/r043/release.json')])}catch{return failed('origin_unavailable')}
  if(probe?.host!==HOST||probe.extension!=='R067'||!(/^[a-f0-9]{32}$/.test(probe.pilot_id||''))||probe.backend_ready!==true||probe.isolated_pilot!==true||probe.production_enabled!==false)return failed('identity_unverified');
  if(status?.base!==BASE||status.ready!==true||status.scope!=='isolated_public_pilot'||status.production_enabled!==false)return failed('https_unverified');
- if(release?.customer_revision!==80||release.official_issuance_enabled!==false||![undefined,81,82,83,84].includes(release.integration_revision))return failed('release_mismatch');
+ if(release?.customer_revision!==80||release.official_issuance_enabled!==false||![undefined,81,82,83,84,85].includes(release.integration_revision))return failed('release_mismatch');
  try{
   const [html,manifest]=await Promise.all([read(fetcher,'/r043/install.html',128000),json(fetcher,'/r043/manifests/directory.webmanifest')]);
   if(!html.includes('Congo Traffic')||!html.includes('/r043/manifests/directory.webmanifest')||manifest?.start_url!=='/r043/install.html'||manifest.scope!=='/r043/'||manifest.display!=='standalone')return failed('directory_unavailable');
  }catch{return failed('directory_unavailable')}
- return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.integration_revision===84?'R084':release.integration_revision===83?'R083':release.integration_revision===82?'R082':release.integration_revision===81?'R081':'R080'};
+ return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.integration_revision===85?'R085':release.integration_revision===84?'R084':release.integration_revision===83?'R083':release.integration_revision===82?'R082':release.integration_revision===81?'R081':'R080'};
 }
 export async function statusResponse(request,fetcher=fetch){
  if(request.method!=='GET')return new Response('Method not allowed',{status:405,headers:{Allow:'GET','Cache-Control':'no-store'}});
