@@ -8,3 +8,6 @@ Set CT_EXPECTED_PILOT_ID to the verified hosted R089 backend identifier before r
 Live site: https://congo-traffic.netlify.app/
 
 R090: public customer welcome hides technical diagnostics and the directory. Contact details are managed in the private application and fetched only through the pinned read-only /api/contact function. The website fallback is the published Netlify site; no invented email or address. Install options expand only on request. The R089 compatible backend readiness gate stays intact.
+
+### R091
+Customer-only welcome with the DRC flag background, clickable registration availability bridge and direct PWA prompt where supported. Actual customer accounts and profile pictures belong to the verified private backend, never to the public site. R089 remains compatible, but R091 private code is needed for photo/profile editing. Do not publish the private server or secrets to GitHub.

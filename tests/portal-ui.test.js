@@ -46,3 +46,21 @@ test('Android and desktop installation actually call the install prompt; Apple g
  await t.ids['install-apple'].onclick();assert(t.ids['install-status'].textContent.includes('Add to Home Screen'));
  assert(t.ids['login-submit'].disabled);
 });
+
+test('R091 create account opens an availability bridge offline and starts real signup when server is ready',async()=>{
+ const t=setup(false);await tick();
+ assert.equal(t.ids['customer-signup'].href,'#registration-access');let stopped=false;
+ t.ids['customer-signup'].onclick({preventDefault(){stopped=true}});
+ assert(stopped);assert.equal(t.ids['registration-access'].hidden,false);assert(t.ids['registration-state'].textContent.includes('not connected yet'));
+ await t.ids['registration-continue'].onclick();assert(!t.ids['registration-continue'].disabled);
+ t.ids['registration-close'].onclick();assert(t.ids['registration-access'].hidden);
+ t.setAvailable(true);t.hooks.focus();await tick();
+ assert(t.ids['customer-signup'].href.includes('/r043/citizen.html?view=signup'));
+ assert(html.includes('drc-flag-bg'));
+});
+test('main install button opens browser prompt directly when available',async()=>{
+ const t=setup(false);await tick();let calls=0;
+ t.hooks.beforeinstallprompt({preventDefault(){},prompt:async()=>{calls++},userChoice:Promise.resolve({outcome:'accepted'})});
+ await t.ids['install-main'].onclick();
+ assert.equal(calls,1);assert(t.ids['install-status'].textContent.includes('accepted'));
+});

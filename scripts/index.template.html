@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b45"><meta name="description" content="Congo Traffic public customer transport services"><title>Congo Traffic | Customer services</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><!-- SECURITY_POLICY --><!-- INLINE_STYLE --></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b45"><meta name="description" content="Congo Traffic public customer transport services"><title>Congo Traffic | Customer services</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Congo Traffic"><meta name="apple-mobile-web-app-status-bar-style" content="default"><!-- SECURITY_POLICY --><!-- INLINE_STYLE --></head>
 <body><header><div class="brand"><img class="brand-logo" src="<!-- LOGO -->" alt="Congo Traffic"><div><strong>CONGO TRAFFIC</strong><small>JUSTICE · PAIX · TRAVAIL</small></div></div><nav class="header-nav"><a id="nav-home" href="#welcome">Home</a><a id="nav-apps" href="#support">Support</a><button id="language">Français</button></nav></header>
 <main><section id="welcome" class="welcome">
-<div class="welcome-intro"><p class="eyebrow" id="eyebrow">CONGO TRAFFIC</p><h1 id="title">Welcome to Congo Traffic</h1><p id="sub">Choose your transport service and access it with one customer account.</p>
+<div class="welcome-intro"><div class="drc-flag-bg" aria-hidden="true"><span></span></div><p class="eyebrow" id="eyebrow">CONGO TRAFFIC</p><h1 id="title">Welcome to Congo Traffic</h1><p id="sub">Choose your transport service and access it with one customer account.</p>
 <div class="sectors" aria-label="Transport services"><button id="road" type="button" aria-pressed="true">Road</button><button id="water" type="button" aria-pressed="false">Water</button><button id="rail" type="button" aria-pressed="false">Train</button><button id="air" type="button" aria-pressed="false">Air</button></div>
 <div class="summary"><div><strong>26</strong><span id="provinces">DRC provinces</span></div><div><strong id="global-access">Global</strong><span id="apps-count">Customer access</span></div></div>
 </div>
@@ -13,7 +13,8 @@
 <label id="password-label" for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required disabled>
 <input type="hidden" id="form-lang" name="lang" value="en"><button id="login-submit" class="primary signin" type="submit" disabled>Sign in</button></form>
 <a id="signin" class="alternative" aria-disabled="true" tabindex="-1">Open connected sign-in page</a>
-<div class="account-links"><a id="customer-signup" class="action" aria-disabled="true" tabindex="-1">Create customer account</a></div>
+<div class="account-links"><a id="customer-signup" class="action register-action" href="#registration-access">Create customer account</a></div>
+<div id="registration-access" class="registration-access" hidden><h3 id="registration-title">Create your Congo Traffic account</h3><p id="registration-help">Register with your chosen service, username, password, country and optional profile picture.</p><p id="registration-state" role="status"></p><button id="registration-continue" type="button">Continue to registration</button><button id="registration-close" type="button">Back</button></div>
 <p id="access-note" class="access-note" role="status">Customer sign-in and registration are temporarily unavailable. Please check back soon.</p>
 <p id="preview-note" class="access-note">Preview service · no real transactions.</p>
 <button id="install-main" type="button" class="install-main" aria-expanded="false" aria-controls="install-options">Install Congo Traffic</button>

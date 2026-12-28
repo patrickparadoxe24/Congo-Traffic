@@ -37,3 +37,11 @@ test('R089 verifies actual service-aware customer portal before enabling sign in
  const old=async(url,opts)=>url.endsWith('/citizen.html')?new Response('<form id="citizen-signin"></form><form id="citizen-create"></form>'):f(url,opts);
  assert.equal((await checkOrigin(old,probe.pilot_id)).reason,'login_unavailable');
 });
+
+test('R091 gate verifies personal profile support and remains compatible with R089',async()=>{
+ const good='<form id="citizen-signin"></form><form id="citizen-create"></form><select id="transport-service"></select><input id="new-photo-file"><script>profile-details</script>';
+ const f=async(url,opts)=>url.endsWith('/citizen.html')?new Response(good):url.endsWith('/customer.webmanifest')?Response.json({start_url:'/r043/citizen.html',scope:'/r043/',display:'standalone'}):fake({integration_revision:85,access_revision:89,customer_profile_revision:91})(url,opts);
+ const r=await statusResponse(new Request(base+'/api/status'),f,probe.pilot_id,['R089','R091']);assert.equal(r.status,200);assert.equal((await r.json()).release,'R091');
+ const missing=async(url,opts)=>url.endsWith('/citizen.html')?new Response(good.replace('new-photo-file','missing')):f(url,opts);
+ assert.equal((await checkOrigin(missing,probe.pilot_id)).reason,'login_unavailable');
+});

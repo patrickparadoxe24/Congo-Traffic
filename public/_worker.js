@@ -22,9 +22,9 @@ export async function checkOrigin(fetcher=fetch,expectedPilotId=null){
    if(!customer.includes('id="citizen-signin"')||!customer.includes('id="citizen-create"')||manifest?.start_url!=='/r043/citizen.html'||manifest.scope!=='/r043/'||manifest.display!=='standalone')return failed('login_unavailable');
   }catch{return failed('login_unavailable')}
   if(release.access_revision===89){
-   try{const customer=await read(fetcher,'/r043/citizen.html',128000);if(!customer.includes('id="transport-service"'))return failed('login_unavailable')}catch{return failed('login_unavailable')}
+   try{const customer=await read(fetcher,'/r043/citizen.html',128000);if(!customer.includes('id="transport-service"')||(release.customer_profile_revision===91&&(!customer.includes('id="new-photo-file"')||!customer.includes('profile-details'))))return failed('login_unavailable')}catch{return failed('login_unavailable')}
   }
-  return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.access_revision===89?'R089':'R088'};
+  return {ready:true,base:BASE,mode:'isolated_public_pilot',release:release.access_revision===89?(release.customer_profile_revision===91?'R091':'R089'):'R088'};
  }
  try{
   const [html,manifest]=await Promise.all([read(fetcher,'/r043/install.html',128000),json(fetcher,'/r043/manifests/directory.webmanifest')]);
@@ -39,7 +39,7 @@ export async function checkOrigin(fetcher=fetch,expectedPilotId=null){
 export async function statusResponse(request,fetcher=fetch,expectedPilotId=null,requiredRelease=null){
  if(request.method!=='GET')return new Response('Method not allowed',{status:405,headers:{Allow:'GET','Cache-Control':'no-store'}});
  let result=await checkOrigin(fetcher,expectedPilotId);
- if(result.ready&&requiredRelease&&result.release!==requiredRelease)result={ready:false,mode:'isolated_public_pilot',reason:'release_mismatch'};
+ if(result.ready&&requiredRelease&&!(Array.isArray(requiredRelease)?requiredRelease:[requiredRelease]).includes(result.release))result={ready:false,mode:'isolated_public_pilot',reason:'release_mismatch'};
  return Response.json(result,{status:result.ready?200:503,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
 }
 
