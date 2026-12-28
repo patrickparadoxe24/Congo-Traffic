@@ -1,39 +1,32 @@
 'use strict';
 const SITE='https://congo-traffic.netlify.app/';
 const BASE='https://traffic.paradoxgraphicdesign.store';
-const apps=[['customer','Congo Traffic Customer','Congo Traffic Client','/r043/citizen.html']];
-const $=id=>document.getElementById(id);let fr=false,ready=false,checking=false,reason='',selected='road',installPrompt=null;
+const $=id=>document.getElementById(id);let fr=false,ready=false,checking=false,selected='road',installPrompt=null;
 const services=[['road','Road','Route','road'],['water','Water','Eau','water'],['railway','Train','Train','rail'],['airport','Air','Air','air']];
 if(typeof location!=='undefined'){const service=new URLSearchParams(location.search).get('service');if(services.some(x=>x[0]===service))selected=service;}
 const publicLink=()=>SITE+'?service='+selected;
 const portalPath=(view='login')=>'/r043/citizen.html?view='+view+'&service='+selected+'&lang='+(fr?'fr':'en');
 const tr=(en,f)=>fr?f:en;
-function failureText(){
- const messages={status_unavailable:['Connection check unavailable · retry after deployment','Vérification de connexion indisponible · réessayez après le déploiement'],origin_unavailable:['Pilot server unreachable · check connection or retry','Serveur pilote inaccessible · vérifiez la connexion'],identity_unverified:['Pilot identity not verified','Identité du pilote non vérifiée'],https_unverified:['HTTPS sharing is not verified yet','Partage HTTPS non vérifié'],release_mismatch:['Pilot release is incompatible','Version du pilote incompatible'],directory_unavailable:['Installation directory unavailable','Annuaire d’installation indisponible'],login_unavailable:['The real sign-in page is unavailable','La page de connexion est indisponible']};
- return Object.hasOwn(messages,reason)?tr(...messages[reason]):tr('Service not verified · please retry','Service non vérifié · réessayez');
-}
 function render(){
  document.documentElement.lang=fr?'fr':'en';
- const texts={'nav-home':['Home','Accueil'],'nav-apps':['Customer app','Application client'],road:['Road','Route'],air:['Air','Air'],rail:['Train','Train'],water:['Water','Eau'],'service-label':['Choose service','Choisir le service'],'access-title':['Customer sign-in','Connexion client'],'access-description':['Sign in or create your customer account from anywhere in the world.','Connectez-vous ou créez votre compte client depuis le monde entier.'],'username-label':['Username','Identifiant'],'password-label':['Password','Mot de passe'],'login-submit':['Sign in','Se connecter'],'copy-site':['Copy welcome link','Copier le lien d’accueil'],'share-site':['Share website','Partager le site'],signin:['Open customer sign-in page','Ouvrir la connexion client'],'customer-signup':['Create customer account','Créer un compte client'],'browse-apps':['Customer app and installation options','Application client et installation'],language:['Français','English'],eyebrow:['CONGO TRAFFIC','CONGO TRAFFIC'],title:['Welcome to Congo Traffic','Bienvenue sur Congo Traffic'],sub:['Choose your transport service and access it with one customer account.','Choisissez votre service de transport avec un seul compte client.'],provinces:['DRC provinces','Provinces de la RDC'],'global-access':['Global','Mondial'],'apps-count':['Customer access','Accès client'],retry:['Refresh','Actualiser'],'directory-title':['Customer application','Application client'],pilot:['Test environment · fictional records only','Environnement de test · données fictives seulement'],'install-title':['Install on your device','Installer sur votre appareil'],android:['Open your application in Chrome. Use Install app or Add to Home screen.','Ouvrez votre application dans Chrome. Utilisez Installer ou Ajouter à l’écran d’accueil.'],apple:['Open in Safari. Share → Add to Home Screen.','Ouvrez dans Safari. Partager → Sur l’écran d’accueil.'],desktop:['Use the install option in a supported browser.','Utilisez l’option d’installation dans un navigateur compatible.'],'install-help':['Install the public customer app on supported phones and computers. Sign-in and signup require an internet connection and the verified server.','Installez l’application client publique sur les appareils compatibles. La connexion et l’inscription nécessitent Internet et le serveur vérifié.'],'install-main':['Install Congo Traffic','Installer Congo Traffic'],'install-android':['Install on Android','Installer sur Android'],'install-apple':['Install on Apple','Installer sur Apple'],'install-desktop':['Install on laptop','Installer sur ordinateur'],footer:['Public customer portal · Credentials submitted only to the verified backend','Portail client public · Identifiants transmis uniquement au serveur vérifié']};
+ const texts={'nav-home':['Home','Accueil'],'nav-apps':['Support','Assistance'],road:['Road','Route'],air:['Air','Air'],rail:['Train','Train'],water:['Water','Eau'],'service-label':['Choose service','Choisir le service'],'access-title':['Customer sign-in','Connexion client'],'access-description':['Sign in or create your customer account from anywhere in the world.','Connectez-vous ou créez votre compte client depuis le monde entier.'],'username-label':['Username','Identifiant'],'password-label':['Password','Mot de passe'],'login-submit':['Sign in','Se connecter'],'copy-site':['Copy welcome link','Copier le lien d’accueil'],'share-site':['Share website','Partager le site'],signin:['Open customer sign-in page','Ouvrir la connexion client'],'customer-signup':['Create customer account','Créer un compte client'],'browse-apps':['Need help? Contact customer support','Besoin d’aide ? Contactez le service client'],language:['Français','English'],eyebrow:['CONGO TRAFFIC','CONGO TRAFFIC'],title:['Welcome to Congo Traffic','Bienvenue sur Congo Traffic'],sub:['Choose your transport service and access it with one customer account.','Choisissez votre service de transport avec un seul compte client.'],provinces:['DRC provinces','Provinces de la RDC'],'global-access':['Global','Mondial'],'apps-count':['Customer access','Accès client'],'install-main':['Install Congo Traffic','Installer Congo Traffic'],'install-android':['Android','Android'],'install-apple':['iPhone / iPad','iPhone / iPad'],'install-desktop':['Laptop','Ordinateur'],'preview-note':['Preview service · no real transactions.','Service de démonstration · aucune transaction réelle.'],'support-title':['Customer support','Assistance client'],'support-description':['Find contact details for help with your account or transport services.','Retrouvez les coordonnées pour votre compte ou vos services de transport.'],'support-help-title':['Need help installing the app?','Besoin d’aide pour installer l’application ?'],'support-help-text':['Select Install Congo Traffic for instructions for your device.','Sélectionnez Installer Congo Traffic pour les instructions de votre appareil.'],'help-install':['Installation options','Options d’installation'],'email-label':['Support email','E-mail assistance'],'address-label':['Official office address','Adresse officielle'],'website-label':['Website','Site web'],'phone-label':['Support telephone','Téléphone assistance'],'hours-label':['Support hours','Horaires assistance'],footer:['Customer services · Road, water, train and air','Services clients · Route, eau, train et air']};
  for(const [id,t] of Object.entries(texts))$(id).textContent=t[fr?1:0];
  const sel=$('service-select');sel.replaceChildren(...services.map(([key,en,f])=>{const opt=document.createElement('option');opt.value=key;opt.textContent=tr(en,f);return opt}));sel.value=selected;
  for(const [key,,,id] of services)$(id).setAttribute('aria-pressed',String(selected===key));
- $('status').textContent=checking?tr('Checking service availability…','Vérification du service…'):ready?tr('Connected · verified pilot available','Connecté · pilote vérifié disponible'):failureText();
- $('dot').className=checking?'':ready?'ready':'offline';
- $('retry').disabled=checking;
- renderAccess();
- const grid=$('grid');grid.replaceChildren();
- for(const [,en,f,path] of apps){
-  const card=document.createElement('article');card.className='app';const h=document.createElement('h3');h.textContent=tr(en,f);card.append(h);
-  const buttons=document.createElement('div');buttons.className='buttons';
-  const a=document.createElement('a');a.className='action primary';a.textContent=tr('Open customer app','Ouvrir l’application client');
-  a.href=ready?BASE+portalPath():publicLink()+'#welcome';a.rel='noopener';
-  const copy=document.createElement('button');copy.textContent=tr('Copy link','Copier le lien');copy.onclick=async()=>{try{await navigator.clipboard.writeText(publicLink());copy.textContent=tr('Copied','Copié')}catch{window.prompt(tr('Copy link','Copier le lien'),publicLink())}};
-  const share=document.createElement('button');share.textContent=tr('Share','Partager');share.onclick=async()=>{try{if(navigator.share)await navigator.share({title:tr(en,f),url:publicLink()});else window.open('https://wa.me/?text='+encodeURIComponent(publicLink()),'_blank','noopener,noreferrer')}catch{}};
-  buttons.append(a,copy,share);card.append(buttons);grid.append(card);
- }
- if(!grid.children.length){const p=document.createElement('p');p.textContent=tr('No matching applications.','Aucune application correspondante.');grid.append(p)}
+ renderAccess();renderContact();
 }
+let contact={};
+function safeWebsite(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.hostname.includes('.')&&!/^[\d.]+$/.test(u.hostname)?u.href:''}catch{return ''}}
+function link(id,label,href){const a=$(id);a.textContent=label;if(href){a.href=href;a.rel='noopener'}else a.removeAttribute('href')}
+function renderContact(){
+ const missing=tr('Not yet published','Non encore publié'), email=typeof contact.email==='string'&&/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(contact.email)?contact.email:'', phone=typeof contact.phone==='string'&&/^[+\d() -]{7,30}$/.test(contact.phone)?contact.phone:'', site=safeWebsite(contact.website)||SITE;
+ link('contact-email',email||missing,email?'mailto:'+email:'');
+ $('contact-address').textContent=typeof contact.address==='string'&&contact.address?contact.address:missing;
+ link('contact-website',site.replace(/^https:\/\//,'').replace(/\/$/,''),site);
+ $('contact-phone-row').hidden=!phone;link('contact-phone',phone,phone?'tel:'+phone.replace(/[^+\d]/g,''):'');
+ const hours=typeof contact.hours==='string'?contact.hours:'';$('contact-hours-row').hidden=!hours;$('contact-hours').textContent=hours;
+}
+async function loadContact(){try{const res=await fetch('/api/contact',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});contact=res.ok&&res.headers.get('content-type')?.includes('application/json')?await res.json():{};if(!contact||typeof contact!=='object')contact={}}catch{contact={}}renderContact()}
 function setAccessLink(id,path){
  const a=$(id);
  if(ready){a.href=BASE+path;a.rel='noopener';a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')}
@@ -45,11 +38,11 @@ function renderAccess(){
  for(const id of ['login-user','login-password','login-submit'])$(id).disabled=!ready;
  $('form-lang').value=fr?'fr':'en';
  if(!ready)$('login-password').value='';
- $('access-note').textContent=ready?tr('Your password is sent only to the verified Congo Traffic server, not Netlify.','Votre mot de passe est transmis uniquement au serveur Congo Traffic vérifié, pas à Netlify.'):tr('Backend not connected yet. Sign-in and registration require the verified server.','Serveur non connecté. Connexion et inscription nécessitent un serveur vérifié.');
+ $('access-note').textContent=ready?tr('Your password is sent only to the verified Congo Traffic server, not Netlify.','Votre mot de passe est transmis uniquement au serveur Congo Traffic vérifié, pas à Netlify.'):tr('Customer sign-in and registration are temporarily unavailable. Please check back soon.','La connexion et l’inscription sont temporairement indisponibles. Veuillez réessayer plus tard.');
 }
 async function check(){
- if(checking)return;checking=true;reason='';render();
- try{const response=await fetch('/api/status',{cache:'no-store',credentials:'omit',signal:typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});if(!response.headers.get('content-type')?.includes('application/json')){ready=false;reason='status_unavailable'}else{const x=await response.json();ready=response.ok&&x.ready===true&&x.base===BASE&&x.mode==='isolated_public_pilot'&&x.release==='R089';reason=typeof x.reason==='string'?x.reason:''}}catch{ready=false;reason='origin_unavailable'}
+ if(checking)return;checking=true;render();
+ try{const response=await fetch('/api/status',{cache:'no-store',credentials:'omit',signal:typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});if(!response.headers.get('content-type')?.includes('application/json')){ready=false}else{const x=await response.json();ready=response.ok&&x.ready===true&&x.base===BASE&&x.mode==='isolated_public_pilot'&&x.release==='R089'}}catch{ready=false}
  checking=false;render();
 }
 $('welcome-login').onsubmit=e=>{if(!ready)e.preventDefault()};
@@ -74,7 +67,8 @@ async function install(platform='auto'){
 }
 window.addEventListener?.('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
 window.addEventListener?.('appinstalled',()=>{$('install-status').textContent=tr('Congo Traffic installed.','Congo Traffic installé.');installPrompt=null;});
-$('install-main').onclick=()=>install();
+function toggleInstall(force=false){const panel=$('install-options');panel.hidden=force?false:!panel.hidden;$('install-main').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)$('install-status').textContent=installHelp('auto')}
+$('install-main').onclick=()=>toggleInstall();$('help-install').onclick=()=>{toggleInstall(true);$('install-main').scrollIntoView?.({block:'center',behavior:'smooth'})};
 $('install-android').onclick=()=>install('android');$('install-apple').onclick=()=>install('apple');$('install-desktop').onclick=()=>install('desktop');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
-$('language').onclick=()=>{fr=!fr;render()};$('retry').onclick=check;check();setInterval(check,60000);
+$('language').onclick=()=>{fr=!fr;render()};check();loadContact();setInterval(()=>{check();loadContact()},60000);window.addEventListener?.('focus',()=>{check();loadContact()});

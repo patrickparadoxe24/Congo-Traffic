@@ -11,7 +11,7 @@ test('public app manifest supports a standalone customer portal with correct ico
 test('service worker handles only public shell and icons, never status, credentials, or remote account traffic',async()=>{
  const events={},cacheWrites=[];const context={self:{location:{origin:'https://ct.example'},addEventListener:(k,fn)=>events[k]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}},URL,Request,Response,fetch:async()=>{throw Error('offline')},caches:{open:async()=>({put:async(...a)=>cacheWrites.push(a)}),match:async()=>new Response('public offline shell'),keys:async()=>[]}};
  vm.runInNewContext(read('sw.js').toString(),context);
- for(const [method,url,mode] of [['POST','https://ct.example/', 'navigate'],['GET','https://ct.example/api/status','cors'],['GET','https://ct.example/api/citizen/account','cors'],['GET','https://other.example/','navigate']]){
+ for(const [method,url,mode] of [['POST','https://ct.example/', 'navigate'],['GET','https://ct.example/api/status','cors'],['GET','https://ct.example/api/contact','cors'],['GET','https://ct.example/api/citizen/account','cors'],['GET','https://other.example/','navigate']]){
   let intercepted=false;events.fetch({request:{method,url,mode},respondWith(){intercepted=true}});assert.equal(intercepted,false);
  }
  let response;events.fetch({request:{method:'GET',url:'https://ct.example/?service=water',mode:'navigate'},respondWith(p){response=p}});

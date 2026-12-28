@@ -1,6 +1,6 @@
 // Only the public welcome shell and icons are cached. Never cache account API calls,
 // credential submissions, status responses, remote origin pages or user records.
-const CACHE='ct-customer-portal-r089';
+const CACHE='ct-customer-portal-r090';
 const PUBLIC=['/','/manifest.webmanifest','/icon-180.png','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);

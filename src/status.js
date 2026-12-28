@@ -1,6 +1,6 @@
 const BASE='https://traffic.paradoxgraphicdesign.store';
 const HOST='traffic.paradoxgraphicdesign.store';
-async function read(fetcher,path,limit=15000,prefix=false){
+export async function read(fetcher,path,limit=15000,prefix=false){
  const response=await fetcher(BASE+path,{method:'GET',redirect:'error',headers:{'Cache-Control':'no-store'},signal:AbortSignal.timeout(5000),cf:{cacheTtl:0}});
  if(!response.ok)throw new Error('upstream_unavailable');
  // Stream bounded responses even if the remote endpoint has no Content-Length.

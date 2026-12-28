@@ -6,3 +6,5 @@ The customer selects Road, Water, Train or Air. That choice is carried to the re
 Set CT_EXPECTED_PILOT_ID to the verified hosted R089 backend identifier before real sign-in and signup activate. The backend origin is https://traffic.paradoxgraphicdesign.store. Credentials go directly to the verified HTTPS backend, not Netlify. Private server code, DB credentials, records and backups must never be published here. The public site does not issue native APK/IPA files or store packages.
 
 Live site: https://congo-traffic.netlify.app/
+
+R090: public customer welcome hides technical diagnostics and the directory. Contact details are managed in the private application and fetched only through the pinned read-only /api/contact function. The website fallback is the published Netlify site; no invented email or address. Install options expand only on request. The R089 compatible backend readiness gate stays intact.
