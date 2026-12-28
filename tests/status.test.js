@@ -24,3 +24,5 @@ test('R084 consolidated pilot supported',async()=>assert.equal((await checkOrigi
 test('R085 consolidated automation release supported',async()=>assert.equal((await checkOrigin(fake({integration_revision:85}))).release,'R085'));
 
 test('missing real login is not verified',async()=>assert.equal((await checkOrigin(async(url,opts)=>url.includes('entry=agent')?new Response('<html>Wrong site</html>'):fake()(url,opts))).reason,'login_unavailable'));
+
+test('hosted pilot ID must match',async()=>{assert.equal((await checkOrigin(fake(),'b'.repeat(32))).reason,'identity_unverified');assert.equal((await checkOrigin(fake(),'a'.repeat(32))).ready,true)});
