@@ -19,3 +19,5 @@ test('directory unavailable blocks sharing',async()=>assert.deepEqual(await chec
 test('wrong manifest start URL blocks sharing',async()=>assert.equal((await checkOrigin(fake({start_url:'/wrong'}))).reason,'directory_unavailable'));
 test('wrong release is not accepted',async()=>assert.equal((await checkOrigin(fake({integration_revision:999}))).reason,'release_mismatch'));
 test('R083 registry release supported',async()=>assert.equal((await checkOrigin(fake({integration_revision:83}))).release,'R083'));
+
+test('R084 consolidated pilot supported',async()=>assert.equal((await checkOrigin(fake({integration_revision:84}))).release,'R084'));
