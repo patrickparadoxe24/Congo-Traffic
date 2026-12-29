@@ -45,3 +45,10 @@ test('R091 gate verifies personal profile support and remains compatible with R0
  const missing=async(url,opts)=>url.endsWith('/citizen.html')?new Response(good.replace('new-photo-file','missing')):f(url,opts);
  assert.equal((await checkOrigin(missing,probe.pilot_id)).reason,'login_unavailable');
 });
+test('R093 hosted dashboard and mobile revision verified, read-only CORS without credentials',async()=>{
+ const good='<form id="citizen-signin"></form><form id="citizen-create"></form><select id="transport-service"></select><input id="new-photo-file"><script>profile-details</script>';
+ const f=async(url,opts)=>url.endsWith('/citizen.html')?new Response(good):url.endsWith('/customer.webmanifest')?Response.json({start_url:'/r043/citizen.html',scope:'/r043/',display:'standalone'}):fake({integration_revision:85,access_revision:89,customer_profile_revision:91,staff_access_revision:92,dashboard_revision:93,website_distribution_revision:93})(url,opts);
+ const response=await statusResponse(new Request(base+'/api/status'),f,probe.pilot_id,['R093']);
+ assert.equal(response.status,200);assert.equal(response.headers.get('Access-Control-Allow-Origin'),'*');assert.equal(response.headers.get('Access-Control-Allow-Credentials'),null);assert.equal((await response.json()).release,'R093');
+ assert.equal((await statusResponse(new Request(base+'/api/status'),f,'b'.repeat(32),['R093'])).status,503);
+});

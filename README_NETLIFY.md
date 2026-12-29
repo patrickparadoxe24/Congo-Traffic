@@ -11,3 +11,6 @@ R090: public customer welcome hides technical diagnostics and the directory. Con
 
 ### R091
 Customer-only welcome with the DRC flag background, clickable registration availability bridge and direct PWA prompt where supported. Actual customer accounts and profile pictures belong to the verified private backend, never to the public site. R089 remains compatible, but R091 private code is needed for photo/profile editing. Do not publish the private server or secrets to GitHub.
+
+### R093
+The public customer website supports R092 and R093 hosted pilots. The read-only readiness endpoint permits credential-free cross-origin checks from the private management workspace. This does not enable cross-origin account authentication. Private signup and staff app links remain inside the authorized management workspace. No public app link is released until the local server and the Netlify readiness endpoint verify the same HTTPS origin. The Netlify build excludes legacy Cloudflare worker files; no Cloudflare deployment is required for the direct Caddy-hosted server.

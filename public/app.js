@@ -42,7 +42,7 @@ function renderAccess(){
 }
 async function check(){
  if(checking)return;checking=true;render();
- try{const response=await fetch('/api/status',{cache:'no-store',credentials:'omit',signal:typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});if(!response.headers.get('content-type')?.includes('application/json')){ready=false}else{const x=await response.json();ready=response.ok&&x.ready===true&&x.base===BASE&&x.mode==='isolated_public_pilot'&&['R089','R091'].includes(x.release)}}catch{ready=false}
+ try{const response=await fetch('/api/status',{cache:'no-store',credentials:'omit',signal:typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});if(!response.headers.get('content-type')?.includes('application/json')){ready=false}else{const x=await response.json();ready=response.ok&&x.ready===true&&x.base===BASE&&x.mode==='isolated_public_pilot'&&['R089','R091','R092','R093'].includes(x.release)}}catch{ready=false}
  checking=false;render();
 }
 $('welcome-login').onsubmit=e=>{if(!ready)e.preventDefault()};
